@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SHIFT // STILLS | Precision Automotive Media</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="visual.css" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#e2e2e2",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "error": "#ffb4ab",
+                    "background": "#131313",
+                    "on-tertiary": "#2f3131",
+                    "on-secondary-container": "#bab8b7",
+                    "error-container": "#93000a",
+                    "secondary-container": "#4a4949",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-surface": "#e4e2e1",
+                    "on-tertiary-container": "#636565",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-primary-fixed-variant": "#454747",
+                    "surface-container": "#1f2020",
+                    "on-background": "#e4e2e1",
+                    "outline": "#8e9192",
+                    "tertiary": "#ffffff",
+                    "tertiary-container": "#e2e2e2",
+                    "inverse-on-surface": "#303030",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "surface": "#131313",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-error": "#690005",
+                    "primary": "#ffffff",
+                    "on-surface-variant": "#c4c7c8",
+                    "surface-dim": "#131313",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#1b1c1c",
+                    "secondary-fixed": "#e5e2e1",
+                    "surface-bright": "#393939",
+                    "inverse-surface": "#e4e2e1",
+                    "on-secondary-fixed-variant": "#474646",
+                    "surface-variant": "#353535",
+                    "secondary": "#c8c6c5",
+                    "outline-variant": "#444748",
+                    "on-primary-fixed": "#1a1c1c",
+                    "surface-container-highest": "#353535",
+                    "primary-fixed": "#e2e2e2",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-secondary": "#313030",
+                    "inverse-primary": "#5d5f5f",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-primary-container": "#636565",
+                    "surface-tint": "#c6c6c7",
+                    "on-primary": "#2f3131"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "unit": "8px",
+                    "margin-desktop": "64px",
+                    "section-gap": "128px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Anybody"],
+                    "headline-lg": ["Anybody"],
+                    "headline-sm": ["Anybody"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Anybody"],
+                    "label-md": ["JetBrains Mono"],
+                    "headline-md": ["Anybody"]
+            },
+            "fontSize": {
+                    "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="antialiased overflow-x-hidden">
+<audio id="bg-audio" loop>
+<source src="asset/audio/worry.mp3" type="audio/mpeg"/>
+</audio>
+<!-- Intro Overlay -->
+<div id="intro-overlay" class="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center cursor-pointer">
+<button class="font-label-md text-label-md uppercase tracking-widest text-primary border border-primary px-12 py-5 hover:bg-white hover:text-black transition-all duration-150 active:scale-95">
+Click to Enter
+</button>
+<div class="w-48 h-1 bg-surface-variant mt-6 overflow-hidden">
+  <div id="loading-progress" class="h-full bg-primary" style="width: 0%; transition: width 0.2s"></div>
+</div>
+</div>
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex justify-between items-center px-gutter py-4 w-full max-w-container-max mx-auto">
+<div class="text-headline-sm font-headline-sm tracking-tighter text-primary">SHIFT // STILLS</div>
+<div class="hidden md:flex gap-margin-mobile">
+<a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200" href="#">Photography</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200" href="#">Video</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary transition-colors duration-200" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md uppercase px-6 py-2 active:scale-95 transition-all duration-150 hover:bg-on-surface-variant">
+            BOOK A SHOOT
+        </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<video class="w-full h-full object-cover opacity-60 grayscale" autoplay loop muted playsinline src="asset/Video/rolling.mp4"></video>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40"></div>
+</div>
+<div class="relative z-10 w-full max-w-container-max mx-auto px-gutter">
+<div class="max-w-4xl">
+<span class="font-label-md text-label-md text-primary bg-surface-container px-3 py-1 mb-6 inline-block tracking-[0.2em] precision-border">EST. 2023</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6 leading-none">
+                SHIFT // STILLS<br/>
+<span class="text-stroke highspeed-slide">CAPTURING SPEED.</span><br/>
+                REFINING MOTION.
+            </h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl mb-10 leading-relaxed">
+                Specializing in High-Speed Motorsport Photography, Cinematic Color Grading, and Automotive Video Production. Precision engineered media for the modern performance era.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary font-label-md text-label-md uppercase px-12 py-4 tracking-widest hover:bg-on-surface-variant transition-all" onclick="document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'})">
+                    ENTER GARAGE
+                </button>
+<button class="precision-border text-primary font-label-md text-label-md uppercase px-12 py-4 tracking-widest hover:bg-white hover:text-black transition-all" onclick="document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'}); filterPortfolio('video', document.querySelector('[data-filter=\'video\']'))">
+                    VIEW REEL
+                </button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 right-gutter hidden lg:block opacity-20 transform rotate-90 origin-right">
+<span class="font-label-md text-label-md tracking-[1em]">4K // 120FPS // RAW LOG // 4:2:2</span>
+</div>
+</section>
+<!-- About & Experience -->
+<section class="py-section-gap w-full max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-margin-desktop items-center">
+<div class="relative">
+<div class="aspect-[4/5] bg-surface-container-low precision-border p-2">
+<img class="w-full h-full object-cover grayscale" data-alt="A professional behind-the-scenes photograph of a photographer with a cinema camera." src="asset/profile/profile.png"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary flex items-center justify-center p-4">
+<span class="material-symbols-outlined text-on-primary scale-[2]">photo_camera</span>
+</div>
+</div>
+<div class="flex flex-col gap-unit">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase mb-4">Fauzan Erdiana Habibi</h2>
+<p class="font-body-lg text-body-lg text-secondary mb-2 leading-relaxed">Automotive Digital Creative & Photographer</p>
+<p class="font-body-md text-secondary mb-8 leading-relaxed">Fauzan Erdiana Habibi Born in Bandung, 2002 is a professional digital creative and automotive photographer with over 8 years of industry experience since 2018. Based in Bandung, a major hub for Indonesian car and bike culture, specializes in capturing the true atmosphere, precision, and soul of vehicles.</p>
+<p class="font-body-md text-secondary mb-8 leading-relaxed">Driven by high-end industry standards, he is highly experienced in operating professional standard gear and executing commercial-grade post-production.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="precision-border p-6 hover:bg-surface-container transition-colors">
+<h4 class="font-label-md text-label-md text-primary mb-3">CORE EXPERTISE</h4>
+<ul class="space-y-2 font-body-md text-secondary">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Cinematic Photography/Video
+                        </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Commercial Visual
+                        </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Car/Bike Rolling Shots
+                        </li>
+</ul>
+</div>
+<div class="precision-border p-6 hover:bg-surface-container transition-colors">
+<h4 class="font-label-md text-label-md text-primary mb-3">SOFTWARE</h4>
+<ul class="space-y-2 font-body-md text-secondary">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Adobe Suite
+                        </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> DaVinci Resolve
+                        </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Work / Gallery -->
+<section class="bg-surface-container-lowest py-section-gap" id="portfolio">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase">Portfolio Grid</h2>
+<p class="font-label-md text-label-md text-secondary mt-2 tracking-widest">SELECTED WORKS // 2025-2026</p>
+</div>
+<div class="flex flex-wrap gap-6 border-b border-outline-variant pb-2">
+<button class="font-label-md text-label-md uppercase tracking-widest text-primary active-tab pb-2" data-filter="all" onclick="filterPortfolio('all', this)">All</button>
+<button class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary transition-all pb-2" data-filter="photography" onclick="filterPortfolio('photography', this)">Photography</button>
+<button class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary transition-all pb-2" data-filter="video" onclick="filterPortfolio('video', this)">Video</button>
+<button class="font-label-md text-label-md uppercase tracking-widest text-secondary hover:text-primary transition-all pb-2" data-filter="grading" onclick="filterPortfolio('grading', this)">Grading</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+<!-- Photography - Sunset 1 -->
+<div class="filter-item photography lg:col-span-2 precision-border group relative overflow-hidden h-[500px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Sunset luxury car shot" src="asset/photography/sunset 1.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // SUNSET</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Golden Hour</h3>
+</div>
+</div>
+<!-- Photography - 3435 1 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Motorsport action shot" src="asset/photography/3435 1.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // MOTORSPORT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Apex Velocity</h3>
+</div>
+</div>
+<!-- Photography - 3438 1 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Automotive detail shot" src="asset/photography/3438 1.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // DETAIL</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Precision Lines</h3>
+</div>
+</div>
+<!-- Photography - curug -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Nature meets automotive" src="asset/photography/curug.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // LANDSCAPE</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Curug Vista</h3>
+</div>
+</div>
+<!-- Photography - curug2 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Waterfall scenery" src="asset/photography/curug2.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // SCENERY</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Waterfall Escape</h3>
+</div>
+</div>
+<!-- Photography - Frame 1 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Framed composition shot" src="asset/photography/Frame 1.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // COMPOSITION</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Framed Perspective</h3>
+</div>
+</div>
+<!-- Photography - night 1 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Night garage shot" src="asset/photography/night 1.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // NIGHT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Midnight Garage</h3>
+</div>
+</div>
+<!-- Photography - night 2 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Night automotive shot" src="asset/photography/night 2.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // NIGHT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Neon Glow</h3>
+</div>
+</div>
+<!-- Photography - night 3 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Night city automotive" src="asset/photography/night 3.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // NIGHT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">City Lights</h3>
+</div>
+</div>
+<!-- Photography - night 4 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Night urban scene" src="asset/photography/night 4.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // NIGHT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Urban Night</h3>
+</div>
+</div>
+<!-- Photography - night 5 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Night action shot" src="asset/photography/night 5.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // NIGHT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">After Dark</h3>
+</div>
+</div>
+<!-- Photography - night 6 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Night street photography" src="asset/photography/night 6.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // NIGHT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Street Pulse</h3>
+</div>
+</div>
+<!-- Photography - sunset 2 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Sunset scenery" src="asset/photography/sunset 2.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // SUNSET</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Dusk Drive</h3>
+</div>
+</div>
+<!-- Photography - sunset 3 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Evening golden hour" src="asset/photography/sunset 3.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // SUNSET</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Evening Glow</h3>
+</div>
+</div>
+<!-- Photography - sunset 4 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Twilight automotive" src="asset/photography/sunset 4.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // SUNSET</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Twilight Run</h3>
+</div>
+</div>
+<!-- Photography - sunset 5 -->
+<div class="filter-item photography precision-border group relative overflow-hidden h-[400px]">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Sunset horizon shot" src="asset/photography/sunset 5.webp" loading="lazy"/>
+<div class="absolute inset-0 image-overlay flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-label-md text-label-md text-primary mb-2">PHOTOGRAPHY // SUNSET</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Horizon Chase</h3>
+</div>
+</div>
+<!-- Video 1 -->
+<div class="filter-item video precision-border group relative overflow-hidden h-[600px] bg-black">
+<video class="w-full h-full object-cover" autoplay loop muted playsinline src="asset/Video/raindance.webm" style="object-position: center;"></video>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+<span class="font-label-md text-label-md text-primary mb-1 block">CINEMATIC REEL // 2026</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Rain Dance</h3>
+</div>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[10px] uppercase">Video</div>
+</div>
+<!-- Video 2 -->
+<div class="filter-item video precision-border group relative overflow-hidden h-[600px] bg-black">
+<video class="w-full h-full object-cover" autoplay loop muted playsinline src="asset/Video/gila.webm" style="object-position: center;"></video>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+<span class="font-label-md text-label-md text-primary mb-1 block">VIDEO PRODUCTION</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Night Out</h3>
+</div>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[10px] uppercase">Video</div>
+</div>
+<!-- Video 3 - Rolling -->
+<div class="filter-item video precision-border group relative overflow-hidden h-[600px] bg-black">
+<video class="w-full h-full object-cover" autoplay loop muted playsinline src="asset/Video/rolling.mp4" style="object-position: center;"></video>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+<span class="font-label-md text-label-md text-primary mb-1 block">ROLLING SHOOT</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Rolling Shoot</h3>
+</div>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[10px] uppercase">Video</div>
+</div>
+<!-- Grading 1 -->
+<div class="filter-item grading precision-border group relative overflow-hidden h-[600px] bg-black">
+<video class="w-full h-full object-cover" autoplay loop muted playsinline src="asset/grading/final.webm" style="object-position: center;"></video>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+<span class="font-label-md text-label-md text-primary mb-1 block">POST-PRODUCTION</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Grading Precision</h3>
+</div>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[10px] uppercase">Grading</div>
+</div>
+<!-- Grading 2 -->
+<div class="filter-item grading precision-border group relative overflow-hidden h-[600px] bg-black">
+<video class="w-full h-full object-cover" autoplay loop muted playsinline src="asset/grading/before after.webm" style="object-position: center;"></video>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
+<span class="font-label-md text-label-md text-primary mb-1 block">BEFORE // AFTER</span>
+<h3 class="font-headline-sm text-headline-sm text-white uppercase">Color Transformation</h3>
+</div>
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-md text-[10px] uppercase">Grading</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services -->
+<section class="py-section-gap w-full max-w-container-max mx-auto px-gutter">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase text-center mb-16">Precision Services</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 precision-border flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-black transition-all duration-300">
+<span class="material-symbols-outlined text-4xl">movie</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase mb-4">Media Coverage</h3>
+<p class="font-body-md text-secondary leading-relaxed">Full-spectrum track day coverage and exclusive product launch events.</p>
+</div>
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 precision-border flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-black transition-all duration-300">
+<span class="material-symbols-outlined text-4xl">video_settings</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase mb-4">Post-Production</h3>
+<p class="font-body-md text-secondary leading-relaxed">Transforming raw vehicle footage into cinematic car films.</p>
+</div>
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 precision-border flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-black transition-all duration-300">
+<span class="material-symbols-outlined text-4xl">ads_click</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase mb-4">Commercial Editing</h3>
+<p class="font-body-md text-secondary leading-relaxed">High-energy reels optimized for engagement without sacrificing quality.</p>
+</div>
+</div>
+</section>
+<!-- Contact & Booking -->
+<section class="py-section-gap bg-surface-container-high">
+<div class="max-w-container-max mx-auto px-gutter text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary uppercase mb-6 leading-none">Ready to start the engine?</h2>
+<p class="font-body-lg text-body-lg text-secondary mb-12">Now accepting commercial inquiries and private bookings for 2026.</p>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-secondary uppercase">Full Name</label>
+<input class="bg-transparent precision-border p-4 text-primary focus:ring-0 focus:border-primary placeholder:text-surface-variant font-label-md" placeholder="DRV // 01" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-secondary uppercase">Email Address</label>
+<input class="bg-transparent precision-border p-4 text-primary focus:ring-0 focus:border-primary placeholder:text-surface-variant font-label-md" placeholder="CONTACT@SHIFT.COM" type="email"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-md text-label-md text-secondary uppercase">Project Scope</label>
+<textarea class="bg-transparent precision-border p-4 text-primary focus:ring-0 focus:border-primary placeholder:text-surface-variant font-label-md" placeholder="DESCRIBE YOUR VISION..." rows="4"></textarea>
+</div>
+<div class="md:col-span-2">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md uppercase py-5 tracking-[0.2em] hover:bg-white hover:text-black transition-all" type="button">
+                        TRANSMIT INQUIRY
+                    </button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<script src="animation.js"></script>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-section-gap border-t border-outline-variant">
+<div class="flex flex-col items-center gap-unit px-gutter w-full max-w-container-max mx-auto text-center">
+<div class="text-headline-sm font-headline-sm font-bold text-primary mb-6">SHIFT // STILLS</div>
+<div class="flex gap-12 mb-12">
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-all" href="#">INSTAGRAM</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-all" href="#">YOUTUBE</a>
+<a class="font-label-md text-label-md uppercase text-on-surface-variant hover:text-primary transition-all" href="#">BEHANCE</a>
+</div>
+<p class="font-label-md text-label-md uppercase text-on-surface-variant opacity-60">
+            &copy; 2026 SHIFT // STILLS. PRECISION ENGINEERED MEDIA.
+        </p>
+</div>
+</footer>
+</body></html>
